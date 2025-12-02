@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Senthuron Café — Home</title>
+  <style>
+    :root {
+      --bg1:#FFECD2; --bg2:#FCB69F; --accent:#6D28D9; --muted:#566573; --maxwidth:1100px;
+      font-family: Inter, sans-serif;
+    }
+    body {
+      margin:0; padding:20px; background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      display:flex; justify-content:center;
+    }
+    .container { width:100%; max-width:var(--maxwidth); }
+    header { display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; }
+    .logo { width:55px; height:55px; border-radius:12px;
+            background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+            display:flex; justify-content:center; align-items:center;
+            color:white; font-weight:900; font-size:22px;
+          }
+    nav a { margin-left:14px; color:#111; text-decoration:none; font-weight:600; }
+    .hero {
+      background:rgba(255,255,255,0.25); padding:22px; border-radius:18px;
+      display:grid; grid-template-columns:1fr 380px; gap:20px;
+      backdrop-filter:blur(8px);
+    }
+    .hero img { width:100%; border-radius:12px; height:240px; object-fit:cover; }
+    .hero .buttons { margin-top:14px; }
+    .hero .visit-btn {
+      padding:12px 18px; background:#6D28D9; color:white; border:none;
+      border-radius:10px; font-weight:700; cursor:pointer;
+    }
+    .section { margin-top:32px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:18px; }
+    .card {
+      background:rgba(255,255,255,0.25); padding:12px; border-radius:14px;
+      backdrop-filter:blur(6px);
+    }
+    .card img { width:100%; height:170px; border-radius:10px; object-fit:cover; }
+    .card-footer { display:flex; justify-content:space-between; align-items:center; margin-top:8px; }
+    .order-btn { margin-top:8px; width:100%; padding:10px;
+                 background:#6D28D9; color:white; border:none; border-radius:10px;
+                 font-weight:700; cursor:pointer;
+               }
+    #confirmOrder { display:none; margin-top:18px; padding:12px;
+                    background:#111827; color:white; border:none;
+                    width:100%; border-radius:10px; font-size:16px;
+                    font-weight:700; cursor:pointer;
+                  }
+    form { background:rgba(255,255,255,0.25); padding:16px; border-radius:14px;
+           display:flex; flex-direction:column; gap:10px;
+         }
+    input, textarea { padding:10px; border-radius:8px; border:none; font-size:15px; }
+    button.send {
+      background:#6D28D9; color:white; padding:12px; border:none;
+      border-radius:10px; font-weight:700; cursor:pointer;
+    }
+    .toast {
+      position:fixed; bottom:20px; right:20px; background:#10B981;
+      color:white; padding:12px 18px; border-radius:12px; font-weight:700;
+      display:none; box-shadow:0 8px 18px rgba(0,0,0,0.2);
+      animation:fade .4s ease;
+    }
+    @keyframes fade {
+      from { opacity:0; transform:translateY(10px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+    @media(max-width:800px) {
+      .hero { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div style="display:flex; gap:12px; align-items:center;">
+        <div class="logo">S</div>
+        <div>
+          <div style="font-weight:900; font-size:20px">Senthuron Café</div>
+          <div style="font-size:13px; color:var(--muted)">Fresh • Cozy • Delicious</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1 style="font-size:32px; margin:0">Warm cups. Brighter mornings.</h1>
+        <p style="color:var(--muted)">Hand‑crafted coffee, cozy environment, perfect vibes.</p>
+        <div class="buttons">
+          <button class="visit-btn" onclick="window.location='#contact'">Visit Us</button>
+        </div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1445077100181-a33e9ac94db0?auto=format&fit=crop&w=900&q=60" alt="Cafe interior" />
+    </section>
+
+    <section id="menu" class="section">
+      <h2>Our Menu</h2>
+      <div class="grid">
+
+        <!-- Item 1: Double Espresso -->
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1637049741465-428a2630308c?auto=format&fit=crop&w=900&q=60" alt="Double Espresso" />
+          <div class="card-footer">
+            <div><b>Double Espresso</b><br><small>Bold & strong</small></div><b>₹120</b>
+          </div>
+          <button class="order-btn">Order</button>
+        </div>
+
+        <!-- Item 2: Cappuccino -->
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1681838853984-697bbb001257?auto=format&fit=crop&w=900&q=60" alt="Cappuccino" />
+          <div class="card-footer">
+            <div><b>Cappuccino</b><br><small>Creamy foam</small></div><b>₹160</b>
+          </div>
+          <button class="order-btn">Order</button>
+        </div>
+
+        <!-- Item 3: Blueberry Muffin -->
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=900&q=60" alt="Blueberry Muffin" />
+          <div class="card-footer">
+            <div><b>Blueberry Muffin</b><br><small>Fresh daily</small></div><b>₹90</b>
+          </div>
+          <button class="order-btn">Order</button>
+        </div>
+
+        <!-- Item 4: Iced Latte -->
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1527156231393-7023794f363c?auto=format&fit=crop&w=900&q=60" alt="Iced Latte" />
+          <div class="card-footer">
+            <div><b>Iced Latte</b><br><small>Chilled & smooth</small></div><b>₹150</b>
+          </div>
+          <button class="order-btn">Order</button>
+        </div>
+
+        <!-- Item 5: Avocado Toast -->
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1613769049987-b31b641f25b1?auto=format&fit=crop&w=900&q=60" alt="Avocado Toast" />
+          <div class="card-footer">
+            <div><b>Avocado Toast</b><br><small>House special</small></div><b>₹190</b>
+          </div>
+          <button class="order-btn">Order</button>
+        </div>
+
+        <!-- Item 6: Chocolate Cake -->
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?auto=format&fit=crop&w=900&q=60" alt="Chocolate Cake" />
+          <div class="card-footer">
+            <div><b>Chocolate Cake</b><br><small>Rich & soft</small></div><b>₹130</b>
+          </div>
+          <button class="order-btn">Order</button>
+        </div>
+
+      </div>
+
+      <button id="confirmOrder">Confirm Order</button>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact Us</h2>
+      <p><b>Address:</b> 2nd Street Housing Unit, Kavundampalayam – 641030, Coimbatore, Tamil Nadu, India</p>
+      <p><b>Phone:</b> +91‑7395858787</p>
+      <p><b>Working Hours:</b> Mon–Sun: 8:00 AM – 8:00 PM</p>
+      <hr />
+      <p><b>About Us:</b> Senthuron Café started in 2025 with a mission to bring cozy vibes and handcrafted coffee to Coimbatore locals. Our specialty: freshly brewed espresso, creamy cappuccinos & baked treats — a perfect place to relax and meet friends.</p>
+      <form id="contactForm">
+        <input id="name" placeholder="Your name" required>
+        <input id="email" placeholder="Email" type="email" required>
+        <textarea id="msg" placeholder="Your message..." rows="4"></textarea>
+        <button class="send">Send Message</button>
+      </form>
+    </section>
+
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let selectedItems = [];
+    const menuCards = document.querySelectorAll(".card");
+    menuCards.forEach(card => {
+      const btn = card.querySelector(".order-btn");
+      const itemName = card.querySelector(".card-footer div b").innerText;
+      btn.addEventListener("click", () => selectItem(itemName));
+    });
+    function selectItem(name){
+      selectedItems.push(name);
+      document.getElementById("confirmOrder").style.display = "block";
+      showToast(`${name} added to your order`);
+    }
+    document.getElementById("confirmOrder").addEventListener("click", () => {
+      if(selectedItems.length === 0){
+        showToast("No items selected");
+        return;
+      }
+      const summary = selectedItems.join(", ");
+      showToast(`Your order is confirmed: ${summary}`);
+      selectedItems = [];
+      document.getElementById("confirmOrder").style.display = "none";
+    });
+    function showToast(msg){
+      const t = document.getElementById("toast");
+      t.innerHTML = msg;
+      t.style.display = "block";
+      setTimeout(()=>{ t.style.display="none"; }, 2500);
+    }
+    document.getElementById("contactForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      showToast("Message sent successfully. Thank you!");
+      this.reset();
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
